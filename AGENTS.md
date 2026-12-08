@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project structure
+
+- Keep ORTO as a single-page French marketing site with anchored sections, matching the supplied page structure and navigation.
+- Reference uploaded photos and videos through Lovable CDN `.asset.json` pointers in `src/assets/orto/`; keep the original media binaries out of the repository to avoid bloating the app.
