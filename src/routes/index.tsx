@@ -244,7 +244,7 @@ function Index() {
           </div>
           <div className="hero-media-overlay pointer-events-none absolute inset-0 z-10" aria-hidden="true" />
           <div className="relative z-20 mx-auto w-full max-w-6xl px-6 py-20 lg:py-28">
-            <div className="flex max-w-xl flex-col gap-6">
+            <div className="flex max-w-xl flex-col gap-6 rounded-2xl bg-background/85 p-6 backdrop-blur-sm sm:p-8 lg:bg-transparent lg:p-0 lg:backdrop-blur-none">
               <h1 className="text-4xl font-extrabold leading-none tracking-tight text-foreground sm:text-5xl lg:text-6xl">
                 Reste droit.
                 <br />
