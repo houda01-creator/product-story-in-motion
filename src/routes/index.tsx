@@ -242,9 +242,12 @@ function Index() {
               className="h-full w-full object-cover object-center"
             />
           </div>
-          <div className="hero-media-overlay pointer-events-none absolute inset-0 z-10" aria-hidden="true" />
           <div className="relative z-20 mx-auto w-full max-w-6xl px-6 py-20 lg:py-28">
-            <div className="flex max-w-xl flex-col gap-6 rounded-2xl bg-background/85 p-6 backdrop-blur-sm sm:p-8 lg:bg-transparent lg:p-0 lg:backdrop-blur-none">
+            <div className="relative flex max-w-xl flex-col gap-6 rounded-2xl bg-background/85 p-6 backdrop-blur-sm sm:p-8 lg:bg-transparent lg:p-0 lg:backdrop-blur-none">
+              <div
+                className="text-veil pointer-events-none absolute -inset-y-20 -left-[60vw] -right-80 -z-10 hidden lg:block"
+                aria-hidden="true"
+              />
               <h1 className="text-4xl font-extrabold leading-none tracking-tight text-foreground sm:text-5xl lg:text-6xl">
                 Reste droit.
                 <br />
@@ -317,12 +320,15 @@ function Index() {
             <LoopingVideo
               src={postureVideo.url}
               poster={posturePoster.url}
-              className="h-full w-full object-cover object-center lg:absolute lg:inset-y-0 lg:right-0 lg:left-auto lg:w-[58%]"
+              className="h-full w-full object-cover object-center lg:absolute lg:inset-y-0 lg:right-0 lg:left-auto lg:w-[52%]"
             />
           </div>
-          <div className="components-media-overlay pointer-events-none absolute inset-0 z-10" aria-hidden="true" />
           <div className="section-shell relative z-20 w-full">
-            <div className="flex max-w-xl flex-col gap-6 rounded-2xl bg-background/85 p-6 backdrop-blur-sm sm:p-8 lg:bg-transparent lg:p-0 lg:backdrop-blur-none">
+            <div className="relative flex max-w-xl flex-col gap-6 rounded-2xl bg-background/85 p-6 backdrop-blur-sm sm:p-8 lg:bg-transparent lg:p-0 lg:backdrop-blur-none">
+              <div
+                className="text-veil pointer-events-none absolute -inset-y-20 -left-[60vw] -right-80 -z-10 hidden lg:block"
+                aria-hidden="true"
+              />
               <div className="flex flex-col gap-2">
                 <span className="section-label">Sous la housse</span>
                 <h2 className="section-title">Une technologie simple et ingénieuse.</h2>
