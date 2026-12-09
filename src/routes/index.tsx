@@ -1,6 +1,6 @@
 import { useRef, useState, type FormEvent } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { ArrowLeft, ArrowRight, Plus, Star } from "lucide-react";
+import { ArrowLeft, ArrowRight, Lock, Plus, ShieldCheck, Star, Truck } from "lucide-react";
 
 import { createContactEmail } from "@/lib/contact";
 import { Button } from "@/components/ui/button";
@@ -196,6 +196,12 @@ const navigation = [
   { href: "#questions", label: "Questions" },
 ];
 
+const reassurance = [
+  { icon: Truck, label: "Livraison offerte" },
+  { icon: ShieldCheck, label: "Garantie 5 ans" },
+  { icon: Lock, label: "Paiement sécurisé" },
+];
+
 function Index() {
   const reviewsRef = useRef<HTMLDivElement>(null);
   const [email, setEmail] = useState("");
@@ -279,6 +285,28 @@ function Index() {
               </div>
             </div>
           </div>
+        </section>
+
+        <section
+          aria-label="Réassurance"
+          className="border-b border-border bg-primary text-primary-foreground"
+        >
+          <ul className="mx-auto flex max-w-6xl flex-col gap-4 px-6 py-5 sm:flex-row sm:items-center sm:gap-0 sm:divide-x sm:divide-primary-foreground/25">
+            {reassurance.map(({ icon: Icon, label }) => (
+              <li
+                key={label}
+                className="flex items-center gap-3 sm:flex-1 sm:justify-center sm:px-6 sm:first:pl-0 sm:last:pr-0"
+              >
+                <span
+                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-primary-foreground/30"
+                  aria-hidden="true"
+                >
+                  <Icon size={20} strokeWidth={1.75} />
+                </span>
+                <span className="text-sm font-semibold">{label}</span>
+              </li>
+            ))}
+          </ul>
         </section>
 
         <section className="mx-auto max-w-3xl px-6 py-16 lg:py-24">
