@@ -2,6 +2,8 @@ import { useRef, useState, type FormEvent } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, Plus, Star } from "lucide-react";
 
+import { createContactEmail } from "@/lib/contact";
+import { Button } from "@/components/ui/button";
 import { Logo } from "@/components/orto/Logo";
 import { LoopingVideo } from "@/components/orto/LoopingVideo";
 import maisonImage from "@/assets/orto/maison.jpg.asset.json";
@@ -197,17 +199,19 @@ const navigation = [
 function Index() {
   const reviewsRef = useRef<HTMLDivElement>(null);
   const [email, setEmail] = useState("");
+  const [name, setName] = useState("");
+  const [message, setMessage] = useState("");
   const [submitted, setSubmitted] = useState(false);
 
   const scrollReviews = (direction: number) => {
     reviewsRef.current?.scrollBy({ left: direction * 374, behavior: "smooth" });
   };
 
-  const submitWaitlist = (event: FormEvent<HTMLFormElement>) => {
+  const submitContact = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (!email.trim()) return;
+    if (!event.currentTarget.reportValidity()) return;
+    window.location.href = createContactEmail(name, email, message);
     setSubmitted(true);
-    setEmail("");
   };
 
   return (
@@ -227,8 +231,8 @@ function Index() {
               </a>
             ))}
           </div>
-          <a href="#liste-attente" className="button-primary button-nav">
-            Me prévenir
+          <a href="#contact" className="button-primary button-nav">
+            Parlons d’ORTO
           </a>
         </nav>
       </header>
@@ -261,8 +265,8 @@ function Index() {
                 <a href="#comment-ca-marche" className="button-primary">
                   Découvrir ORTO
                 </a>
-                <a href="#liste-attente" className="button-secondary">
-                  Rejoindre la liste d’attente
+                <a href="#contact" className="button-secondary">
+                  Contacter l’équipe
                 </a>
               </div>
               <div className="flex flex-wrap items-center gap-6 pt-2 text-xs font-semibold text-foreground">
@@ -320,13 +324,13 @@ function Index() {
             <LoopingVideo
               src={postureVideo.url}
               poster={posturePoster.url}
-              className="h-full w-full object-cover object-center lg:absolute lg:inset-y-0 lg:right-0 lg:left-auto lg:w-[52%]"
+              className="h-full w-full object-cover object-center"
             />
           </div>
           <div className="section-shell relative z-20 w-full">
             <div className="relative flex max-w-xl flex-col gap-6 rounded-2xl bg-background/85 p-6 backdrop-blur-sm sm:p-8 lg:bg-transparent lg:p-0 lg:backdrop-blur-none">
               <div
-                className="text-veil pointer-events-none absolute -inset-y-20 -left-[60vw] -right-80 -z-10 hidden lg:block"
+                className="text-veil [mask-image:none] [-webkit-mask-image:none] pointer-events-none absolute -inset-y-20 -left-[60vw] -right-80 -z-10 hidden lg:block"
                 aria-hidden="true"
               />
               <div className="flex flex-col gap-2">
@@ -464,39 +468,44 @@ function Index() {
           </div>
         </section>
 
-        <section id="liste-attente" className="mx-auto max-w-2xl px-6 py-14 text-center lg:py-20">
-          <div className="flex flex-col items-center gap-4">
-            <span className="section-label">Bientôt</span>
-            <h2 className="section-title">Soyez prévenu au lancement.</h2>
-            <p className="text-sm text-muted-foreground sm:text-base">
-              Laissez votre adresse e-mail. Un seul message, quand ORTO sera disponible.
-            </p>
-            <form
-              className="flex w-full max-w-md flex-col items-stretch gap-3 pt-3 sm:flex-row sm:items-center"
-              onSubmit={submitWaitlist}
-            >
-              <label htmlFor="waitlist-email" className="sr-only">
-                Adresse e-mail
-              </label>
-              <input
-                id="waitlist-email"
-                type="email"
-                required
-                value={email}
-                onChange={(event) => {
-                  setEmail(event.target.value);
-                  setSubmitted(false);
-                }}
-                placeholder="votre@email.fr"
-                className="flex-1 rounded-full border border-border bg-card px-5 py-3 text-sm text-foreground outline-none placeholder:text-muted-foreground focus:border-primary focus:ring-2 focus:ring-ring/30"
-              />
-              <button type="submit" className="button-primary button-form shrink-0">
-                Me prévenir
-              </button>
+        <section id="contact" className="border-t border-border bg-card-soft">
+          <div className="section-shell grid gap-10 lg:grid-cols-2 lg:gap-20">
+            <div className="flex flex-col gap-4">
+              <span className="section-label">Parlons d’ORTO</span>
+              <h2 className="section-title">Un nouveau projet. Une conversation à commencer.</h2>
+              <p className="text-base leading-relaxed text-muted-foreground">
+                ORTO vient de se lancer. Une question sur le coussin, une envie de collaborer
+                ou un retour à partager ? Échangeons.
+              </p>
+            </div>
+            <form className="flex flex-col gap-5" onSubmit={submitContact} onChange={() => setSubmitted(false)}>
+              <div className="grid gap-5 sm:grid-cols-2">
+                <div className="flex flex-col gap-2">
+                  <label htmlFor="contact-name" className="text-sm font-semibold">Votre nom</label>
+                  <input id="contact-name" name="name" autoComplete="name" required maxLength={100}
+                    value={name} onChange={(event) => setName(event.target.value)}
+                    className="rounded-lg border border-input bg-card px-4 py-3 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring" />
+                </div>
+                <div className="flex flex-col gap-2">
+                  <label htmlFor="contact-email" className="text-sm font-semibold">Votre e-mail</label>
+                  <input id="contact-email" name="email" type="email" autoComplete="email" required
+                    value={email} onChange={(event) => setEmail(event.target.value)}
+                    className="rounded-lg border border-input bg-card px-4 py-3 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring" />
+                </div>
+              </div>
+              <div className="flex flex-col gap-2">
+                <label htmlFor="contact-message" className="text-sm font-semibold">Votre message</label>
+                <textarea id="contact-message" name="message" required rows={5} maxLength={3000}
+                  value={message} onChange={(event) => setMessage(event.target.value)}
+                  className="min-h-36 resize-y rounded-lg border border-input bg-card px-4 py-3 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring" />
+              </div>
+              <Button type="submit" className="h-12 self-start rounded-full px-7">
+                Rédiger mon e-mail <ArrowRight aria-hidden="true" />
+              </Button>
+              <p role="status" className="min-h-10 text-sm text-muted-foreground">
+                {submitted ? "Votre application de messagerie s’ouvre avec votre message. Rien n’a encore été envoyé." : ""}
+              </p>
             </form>
-            <p aria-live="polite" className="min-h-4 font-mono text-xs font-semibold text-sage-deep">
-              {submitted ? "Merci ! Vous serez prévenu dès l’ouverture des commandes." : ""}
-            </p>
           </div>
         </section>
       </main>
@@ -543,8 +552,8 @@ function Index() {
                   </a>
                 </li>
                 <li>
-                  <a href="#liste-attente" className="font-semibold text-foreground transition-colors hover:text-primary">
-                    Liste d’attente →
+                  <a href="#contact" className="font-semibold text-foreground transition-colors hover:text-primary">
+                    Nous contacter →
                   </a>
                 </li>
               </ul>

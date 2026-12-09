@@ -33,3 +33,5 @@ use the editor.
 
 - Keep ORTO as a single-page French marketing site with anchored sections, matching the supplied page structure and navigation.
 - Reference uploaded photos and videos through Lovable CDN `.asset.json` pointers in `src/assets/orto/`; keep the original media binaries out of the repository to avoid bloating the app.
+
+- Build contact email drafts with the browser-safe helper in `src/lib/contact.ts`; never report opening a draft as delivered mail.

@@ -1,0 +1,5 @@
+# Modifications ORTO
+- [x] Étendre la vidéo de « Sous la housse » à toute la section en conservant la lecture en boucle.
+- [x] Remplacer la liste d’attente et ses liens par un formulaire de contact adapté au projet lancé.
+- [x] Vérifier la page et le formulaire sur ordinateur et mobile.
+- [x] Confirmer l’adresse de réception avec Houda.
