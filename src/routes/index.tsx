@@ -471,8 +471,7 @@ function Index() {
         <section id="contact" className="border-t border-border bg-card-soft">
           <div className="section-shell grid gap-10 lg:grid-cols-2 lg:gap-20">
             <div className="flex flex-col gap-4">
-              <span className="section-label">Parlons d’ORTO</span>
-              <h2 className="section-title">Un nouveau projet. Une conversation à commencer.</h2>
+              <h2 className="section-title">Parlons d’ORTO</h2>
               <p className="text-base leading-relaxed text-muted-foreground">
                 ORTO vient de se lancer. Une question sur le coussin, une envie de collaborer
                 ou un retour à partager ? Échangeons.
