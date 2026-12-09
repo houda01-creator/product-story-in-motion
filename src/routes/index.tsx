@@ -252,7 +252,7 @@ function Index() {
                 className="text-veil pointer-events-none absolute -inset-y-20 -left-[60vw] -right-80 -z-10 hidden lg:block"
                 aria-hidden="true"
               />
-              <h1 className="text-4xl font-extrabold leading-none tracking-tight text-foreground sm:text-5xl lg:text-6xl">
+              <h1 className="font-display text-4xl font-bold leading-[1.08] text-foreground sm:text-5xl lg:text-6xl">
                 Reste droit.
                 <br />
                 Sans y penser.
@@ -383,7 +383,7 @@ function Index() {
         </section>
 
         <section className="bg-sage px-6 py-16 text-center lg:py-20">
-          <p className="mx-auto max-w-3xl text-balance text-2xl font-extrabold leading-snug tracking-tight text-foreground sm:text-3xl lg:text-4xl">
+          <p className="mx-auto max-w-3xl text-balance font-display text-2xl font-bold leading-snug text-foreground sm:text-3xl lg:text-4xl">
             « Le seul collègue qui a le droit de te remettre droit. »
           </p>
         </section>
