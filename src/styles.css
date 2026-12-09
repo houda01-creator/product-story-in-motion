@@ -105,7 +105,7 @@
   }
 
   .section-label {
-    @apply font-mono text-xs font-semibold uppercase tracking-widest text-primary;
+    @apply font-display text-lg font-bold leading-snug text-foreground sm:text-xl;
   }
 
   .section-title {

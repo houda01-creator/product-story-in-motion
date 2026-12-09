@@ -3,3 +3,4 @@
 - [x] Remplacer la liste d’attente et ses liens par un formulaire de contact adapté au projet lancé.
 - [x] Vérifier la page et le formulaire sur ordinateur et mobile.
 - [x] Confirmer l’adresse de réception avec Houda.
+- [x] Passer les libellés de section en noir, dans la police des titres.
