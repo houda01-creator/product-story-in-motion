@@ -5,3 +5,6 @@
 - [x] Confirmer l’adresse de réception avec Houda.
 - [x] Passer les libellés de section en noir, dans la police des titres.
 - [x] Passer le bandeau de réassurance en défilement horizontal continu (une seule ligne sur mobile).
+
+- [x] Remplacer la deuxième vidéo par une anatomie 3D au scroll, avec quatre composants et rotation libre.
+- [x] Vérifier séparation, fiches, réassemblage et affichage sur ordinateur et téléphone.

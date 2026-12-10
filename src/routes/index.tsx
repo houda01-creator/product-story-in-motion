@@ -14,8 +14,7 @@ import openSpaceImage from "@/assets/orto/open-space.jpg.asset.json";
 import chaiseBoisImage from "@/assets/orto/chaise-bois.jpg.asset.json";
 import produitVideo from "@/assets/orto/produit.mp4.asset.json";
 import produitPoster from "@/assets/orto/produit-poster.jpg.asset.json";
-import postureVideo from "@/assets/orto/posture.mp4.asset.json";
-import posturePoster from "@/assets/orto/posture-poster.jpg.asset.json";
+import { AnatomySection } from "@/components/orto/AnatomySection";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -51,25 +50,6 @@ const steps = [
   {
     title: "Un souffle discret vous redresse.",
     text: "Un léger « pfff-tic », que vous seul entendez. Vous vous redressez par réflexe, et le circuit se réarme tout seul pour le reste de la journée.",
-  },
-];
-
-const components = [
-  {
-    title: "Une mousse à mémoire de forme",
-    text: "Profilée pour caler le bassin et soulager les points de pression, sans vous imposer une position.",
-  },
-  {
-    title: "Deux poches d’air en H",
-    text: "L’une à l’arrière, sous les ischions. L’autre à l’avant, sous les cuisses. Elles se parlent par un conduit souple.",
-  },
-  {
-    title: "Une valve avec sifflet miniature",
-    text: "Elle reçoit l’air chassé par la poche avant. Un atténuateur de son intégré garde le souffle feutré, pour vous seul.",
-  },
-  {
-    title: "Une housse respirante et déhoussable",
-    text: "En textile, elle se retire et se lave. Le reste du coussin ne demande aucun entretien particulier.",
   },
 ];
 
@@ -352,43 +332,7 @@ function Index() {
           </div>
         </section>
 
-        <section
-          id="sous-la-housse"
-          className="relative isolate flex min-h-[840px] items-center overflow-hidden border-y border-border bg-background"
-        >
-          <div className="pointer-events-none absolute inset-0 z-0" aria-hidden="true">
-            <LoopingVideo
-              src={postureVideo.url}
-              poster={posturePoster.url}
-              className="h-full w-full object-cover object-center"
-            />
-          </div>
-          <div className="section-shell relative z-20 w-full">
-            <div className="relative flex max-w-xl flex-col gap-6 rounded-2xl bg-background/85 p-6 backdrop-blur-sm sm:p-8 lg:bg-transparent lg:p-0 lg:backdrop-blur-none">
-              <div
-                className="text-veil [mask-image:none] [-webkit-mask-image:none] pointer-events-none absolute -inset-y-20 -left-[60vw] -right-80 -z-10 hidden lg:block"
-                aria-hidden="true"
-              />
-              <div className="flex flex-col gap-2">
-                <span className="section-label">Sous la housse</span>
-                <h2 className="section-title">Une technologie simple et ingénieuse.</h2>
-              </div>
-              <ol className="flex flex-col gap-5">
-                {components.map((component, index) => (
-                  <li key={component.title} className="flex items-start gap-4">
-                    <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-sage text-xs font-bold text-foreground">
-                      {index + 1}
-                    </span>
-                    <div className="flex flex-col gap-1">
-                      <h3 className="text-sm font-bold text-foreground">{component.title}</h3>
-                      <p className="text-sm leading-relaxed text-muted-foreground">{component.text}</p>
-                    </div>
-                  </li>
-                ))}
-              </ol>
-            </div>
-          </div>
-        </section>
+        <AnatomySection />
 
         <section id="ou-il-sinstalle" className="section-shell">
           <div className="mb-10 flex flex-col gap-3">

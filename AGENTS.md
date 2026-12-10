@@ -35,3 +35,5 @@ use the editor.
 - Reference uploaded photos and videos through Lovable CDN `.asset.json` pointers in `src/assets/orto/`; keep the original media binaries out of the repository to avoid bloating the app.
 
 - Build contact email drafts with the browser-safe helper in `src/lib/contact.ts`; never report opening a draft as delivered mail.
+- Keep the cushion anatomy in a lazy client-only R3F scene inside the existing anchored page, with pure scroll stages in `src/lib/anatomy.ts`; this preserves SSR and makes separation and reassembly testable.
+- Use custom contour geometry for the ORTO cushion based on the supplied exploded-view reference, not generic furniture assets; its internal parts need independently animated meshes.
