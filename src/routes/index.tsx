@@ -289,24 +289,32 @@ function Index() {
 
         <section
           aria-label="Réassurance"
-          className="border-b border-border bg-primary text-primary-foreground"
+          className="marquee-viewport overflow-hidden border-b border-border bg-primary text-primary-foreground"
         >
-          <ul className="mx-auto flex max-w-6xl flex-col gap-4 px-6 py-5 sm:flex-row sm:items-center sm:gap-0 sm:divide-x sm:divide-primary-foreground/25">
-            {reassurance.map(({ icon: Icon, label }) => (
-              <li
-                key={label}
-                className="flex items-center gap-3 sm:flex-1 sm:justify-center sm:px-6 sm:first:pl-0 sm:last:pr-0"
+          <div className="marquee-track flex w-max items-center py-5">
+            {[0, 1].map((copy) => (
+              <ul
+                key={copy}
+                aria-hidden={copy === 1 ? true : undefined}
+                className="flex items-center gap-8 pr-8"
               >
-                <span
-                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-primary-foreground/30"
-                  aria-hidden="true"
-                >
-                  <Icon size={20} strokeWidth={1.75} />
-                </span>
-                <span className="text-sm font-semibold">{label}</span>
-              </li>
+                {reassurance.map(({ icon: Icon, label }) => (
+                  <li
+                    key={label}
+                    className="flex items-center gap-3 border-r border-primary-foreground/25 pr-8"
+                  >
+                    <span
+                      className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-primary-foreground/30"
+                      aria-hidden="true"
+                    >
+                      <Icon size={20} strokeWidth={1.75} />
+                    </span>
+                    <span className="whitespace-nowrap text-sm font-semibold">{label}</span>
+                  </li>
+                ))}
+              </ul>
             ))}
-          </ul>
+          </div>
         </section>
 
         <section className="mx-auto max-w-3xl px-6 py-16 lg:py-24">
