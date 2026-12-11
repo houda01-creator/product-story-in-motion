@@ -82,7 +82,7 @@ export function AnatomySection() {
           <div><h3>{part.title}</h3><p>{part.text}</p><span className="anatomy-detail">{part.detail}</span></div>
         </li>)}
       </ol>
-      <div className="anatomy-footer"><span>{active === -1 ? "ORTO · Tout se remet en place." : anatomyParts[active]?.detail}</span><progress max={1} value={progress} aria-label="Progression de l’anatomie du coussin" /></div>
+      <div className="anatomy-footer"><span>{active === -1 ? null : anatomyParts[active]?.detail}</span><progress max={1} value={progress} aria-label="Progression de l’anatomie du coussin" /></div>
     </div>
   </section>;
 }
