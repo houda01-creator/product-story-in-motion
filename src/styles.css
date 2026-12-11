@@ -183,12 +183,12 @@
 .anatomy-parts { grid-column: 1; grid-row: 2; display: flex; flex-direction: column; justify-content: center; gap: 12px; }
 .anatomy-part { display: flex; gap: 16px; align-items: flex-start; border-left: 2px solid var(--border); padding: 14px 18px; transition: background-color 250ms, border-color 250ms; }
 .anatomy-part.is-active { border-color: var(--primary); background: color-mix(in oklch, var(--primary) 7%, var(--background)); }
-.anatomy-number { color: var(--muted-foreground); font-family: var(--font-mono); font-size: 12px; padding-top: 3px; }
-.is-active .anatomy-number { color: var(--primary); }
-.anatomy-part h3 { font-size: 15px; font-weight: 700; line-height: 1.4; }
-.anatomy-part p { font-size: 13px; color: var(--muted-foreground); line-height: 1.6; margin-top: 6px; }
-.anatomy-detail { display: block; font-size: 9px; color: var(--primary); font-family: var(--font-mono); margin-top: 8px; }
-.anatomy-footer { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 20px; font-size: 10px; font-family: var(--font-mono); color: var(--muted-foreground); }
+.anatomy-number { color: var(--foreground); font-family: var(--font-mono); font-size: 12px; padding-top: 3px; }
+.is-active .anatomy-number { color: var(--foreground); }
+.anatomy-part h3 { font-family: var(--font-display); font-size: 18px; font-weight: 700; line-height: 1.25; color: var(--foreground); }
+.anatomy-part p { font-size: 13px; color: var(--foreground); line-height: 1.6; margin-top: 6px; }
+.anatomy-detail { display: block; font-size: 9px; color: var(--foreground); font-family: var(--font-mono); margin-top: 8px; }
+.anatomy-footer { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 20px; font-size: 10px; font-family: var(--font-mono); color: var(--foreground); }
 .anatomy-footer progress { width: 160px; height: 3px; border: 0; appearance: none; background: var(--border); }
 .anatomy-footer progress::-webkit-progress-bar { background: var(--border); }
 .anatomy-footer progress::-webkit-progress-value { background: var(--primary); }
@@ -202,7 +202,7 @@
   .anatomy-view { grid-column: 1; grid-row: 2; }
   .anatomy-parts { grid-column: 1; grid-row: 3; gap: 4px; }
   .anatomy-part { padding: 9px 12px; gap: 10px; min-height: 40px; align-items: center; }
-  .anatomy-part h3 { font-size: 12px; }
+  .anatomy-part h3 { font-size: 15px; }
   .anatomy-part p { display: none; }
   .anatomy-part.is-active p { display: block; font-size: 11px; line-height: 1.4; margin-top: 4px; }
   .anatomy-detail { display: none; }
