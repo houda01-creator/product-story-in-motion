@@ -173,15 +173,15 @@
 }
 
 .anatomy-section { height: 400svh; }
-.anatomy-sticky { position: sticky; top: 64px; height: calc(100svh - 64px); min-height: 600px; max-width: 1280px; margin: auto; display: grid; grid-template-columns: 380px minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) 40px; column-gap: 28px; padding: 36px 32px 20px; }
+.anatomy-sticky { position: sticky; top: 64px; height: calc(100svh - 64px); min-height: 600px; max-width: 1280px; margin: auto; display: grid; grid-template-columns: 380px minmax(0, 1fr); grid-template-rows: auto minmax(min-content, 1fr) 40px; column-gap: 28px; row-gap: 16px; padding: 36px 32px 20px; }
 .anatomy-heading { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 8px; }
 .anatomy-heading .section-title { font-size: 36px; }
 .anatomy-view { grid-column: 2; grid-row: 2; position: relative; min-width: 0; min-height: 0; cursor: grab; }
 .anatomy-view:active { cursor: grabbing; }
 .anatomy-view canvas { touch-action: pan-y !important; }
 .anatomy-reset { position: absolute; right: 12px; bottom: 12px; z-index: 2; }
-.anatomy-parts { grid-column: 1; grid-row: 2; display: flex; flex-direction: column; justify-content: center; gap: 12px; }
-.anatomy-part { display: flex; gap: 16px; align-items: flex-start; border-left: 2px solid var(--border); padding: 14px 18px; transition: background-color 250ms, border-color 250ms; }
+.anatomy-parts { grid-column: 1; grid-row: 2; display: flex; flex-direction: column; justify-content: safe center; gap: 12px; }
+.anatomy-part { display: flex; flex-shrink: 0; gap: 16px; align-items: flex-start; border-left: 2px solid var(--border); padding: 14px 18px; transition: background-color 250ms, border-color 250ms; }
 .anatomy-part.is-active { border-color: var(--primary); background: color-mix(in oklch, var(--primary) 7%, var(--background)); }
 .anatomy-number { color: var(--foreground); font-family: var(--font-mono); font-size: 12px; padding-top: 3px; }
 .is-active .anatomy-number { color: var(--foreground); }
@@ -193,6 +193,15 @@
 .anatomy-footer progress::-webkit-progress-bar { background: var(--border); }
 .anatomy-footer progress::-webkit-progress-value { background: var(--primary); }
 .anatomy-footer progress::-moz-progress-bar { background: var(--primary); }
+@media (min-width: 768px) and (max-height: 700px) {
+  .anatomy-sticky { min-height: 0; padding-top: 20px; padding-bottom: 12px; }
+  .anatomy-parts { gap: 8px; }
+  .anatomy-part { padding: 10px 14px; }
+  .anatomy-part h3 { font-size: 16px; }
+  .anatomy-part p { display: none; }
+  .anatomy-part.is-active p { display: block; font-size: 12px; line-height: 1.4; }
+  .anatomy-detail { display: none; }
+}
 @media (max-width: 767px) {
   .anatomy-section { height: 420svh; }
   .anatomy-sticky { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(190px, 1fr) auto 28px; padding: 20px 20px 12px; min-height: 560px; }
